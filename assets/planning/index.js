@@ -34,6 +34,7 @@ let calendar = new Calendar(calendarEl, {
                 toastr[response.data.type](response.data.message);
             }
         })
+        
     }
     // events: [
     //     {
@@ -45,5 +46,10 @@ let calendar = new Calendar(calendarEl, {
     //         start: '2025-10-14'
     //     }
     // ],
-});
+    ,
+  eventClick: function(info) {
+    location.href = '/event/watch?id=' + info.event.id
+    console.log(info.event.id);
+  }});
+
 calendar.render();

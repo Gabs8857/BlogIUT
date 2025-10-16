@@ -46,4 +46,13 @@ class EventController extends AbstractController
 
         return $this->json(["message" => "Évenement modifié", "type" => "success"]);
     }
+   
+
+    #[Route('/watch/{id}', name: "watch", requirements: ['id' => '\d+'], methods: ['GET'])]
+    public function watch(Event $event): Response
+{
+    return $this->render('event/watch.html.twig', [
+        'event' => $event,
+    ]);
+}
 }
